@@ -347,32 +347,42 @@
             return new Date().toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
         }
 
-// Función JSONP con bypass de sesión de Google para navegadores móviles
-function hacerPeticionJSONP(urlParams, callbackName) {
-    const viejoScript = document.getElementById("jsonp-script");
-    if (viejoScript) viejoScript.remove();
-
-    const timestamp = new Date().getTime();
-    
-    // Al añadir client=whitelisted y omitir credenciales, Google trata la petición como pública pura
-    const script = document.createElement("script");
-    script.id = "jsonp-script";
-    script.src = `${WEB_APP_URL}?${urlParams}&prefix=${callbackName}&client=whitelisted&_nocache=${timestamp}`;
-    
-    // Omitir envío de cookies de la sesión de Google para evitar redirección de cuenta /u/0/
-    script.crossOrigin = "anonymous";
-
-    script.onerror = function() {
-        finalizarCarga();
-        if (window.btnPDFActivo) {
-            window.btnPDFActivo.innerHTML = window.textoBtnOrig;
-            window.btnPDFActivo.disabled = false;
+        function escaparAtributo(valor) {
+            return String(valor || "")
+                .replace(/&/g, "&amp;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
         }
-        alert("No se pudo conectar con el servidor desde este dispositivo. Intente nuevamente.");
-    };
 
-    document.body.appendChild(script);
-}
+        function obtenerUrlSegura(url) {
+            const limpia = String(url || "").trim();
+            return /^https?:\/\//i.test(limpia) ? limpia : "";
+        }
+
+        // Función JSONP con bypass de sesión de Google para navegadores móviles
+        function hacerPeticionJSONP(urlParams, callbackName) {
+            const viejoScript = document.getElementById("jsonp-script");
+            if (viejoScript) viejoScript.remove();
+
+            const timestamp = new Date().getTime();
+            const script = document.createElement("script");
+            script.id = "jsonp-script";
+            script.src = `${WEB_APP_URL}?${urlParams}&prefix=${callbackName}&client=whitelisted&_nocache=${timestamp}`;
+            script.crossOrigin = "anonymous";
+
+            script.onerror = function() {
+                finalizarCarga();
+                if (window.btnPDFActivo) {
+                    window.btnPDFActivo.innerHTML = window.textoBtnOrig;
+                    window.btnPDFActivo.disabled = false;
+                }
+                alert("No se pudo conectar con el servidor desde este dispositivo. Intente nuevamente.");
+            };
+
+            document.body.appendChild(script);
+        }
 
         function consultarCodigo() {
             const codigo = document.getElementById("codigoInput").value.trim();
@@ -520,7 +530,7 @@ function hacerPeticionJSONP(urlParams, callbackName) {
                     <div class="report-toolbar">
                         <div>
                             <strong style="color: #0f172a; font-size: 0.95rem;">REGISTRO DE CERTIFICACIONES</strong><br>
-                            <span style="font-size:0.8rem; color:#64748b;">NOMBRE: <b>${res.persona}</b> — DNI: <b>${res.dni}</b></span>
+                            <span style="font-size:0.8rem; color:#64748b;">NOMBRE: <b>${escaparAtributo(res.persona)}</b> — DNI: <b>${escaparAtributo(res.dni)}</b></span>
                         </div>
                         <button class="btn-secundario" onclick="nuevaBusqueda()">
                             <i class="fa-solid fa-magnifying-glass"></i> Nueva Búsqueda
@@ -545,23 +555,22 @@ function hacerPeticionJSONP(urlParams, callbackName) {
                 let htmlMobile = `<div class="mobile-cards-container">`;
 
                 res.certificados.forEach((c, index) => {
-                    const tieneUrl = c.urlResolucion && c.urlResolucion.trim().startsWith("http");
-                    const accionBoton = tieneUrl 
-                        ? `window.open('${c.urlResolucion}', '_blank')` 
-                        : `alert('No hay un documento adjunto disponible para este certificado.')`;
+                    const urlCert = obtenerUrlSegura(c.urlCertificado);
+                    const tieneUrl = Boolean(urlCert);
+                    const urlAttr = escaparAtributo(urlCert);
 
                     html += `
                         <tr>
                             <td style="text-align: center; font-weight: 600; color: #64748b;">${index + 1}</td>
-                            <td><code style="font-weight: 700; color: #0f172a;">${c.codigo}</code></td>
+                            <td><code style="font-weight: 700; color: #0f172a;">${escaparAtributo(c.codigo)}</code></td>
                             <td>
-                                <strong style="color: #0f172a;">${c.curso}</strong><br>
-                                <small style="color: #64748b;">${c.tipoCertificacion}</small>
+                                <strong style="color: #0f172a;">${escaparAtributo(c.curso)}</strong><br>
+                                <small style="color: #64748b;">${escaparAtributo(c.tipoCertificacion)}</small>
                             </td>
-                            <td>${c.fecha}</td>
-                            <td><b style="color: #059669;">${c.nota}</b></td>
+                            <td>${escaparAtributo(c.fecha)}</td>
+                            <td><b style="color: #059669;">${escaparAtributo(c.nota)}</b></td>
                             <td style="text-align: center;">
-                                <button class="btn-table-pdf" onclick="${accionBoton}" ${!tieneUrl ? 'style="opacity: 0.6; cursor: not-allowed;"' : ''}>
+                                <button class="btn-table-pdf" data-url="${urlAttr}" onclick="abrirDocumentoCertificado(this)" ${!tieneUrl ? 'style="opacity: 0.6; cursor: not-allowed;"' : ''}>
                                     <i class="fa-solid fa-file-pdf"></i> Ver Documento
                                 </button>
                             </td>
@@ -570,23 +579,23 @@ function hacerPeticionJSONP(urlParams, callbackName) {
 
                     htmlMobile += `
                         <div class="mobile-cert-card">
-                            <div class="mobile-cert-title">${c.curso}</div>
-                            <div class="mobile-cert-type">${c.tipoCertificacion}</div>
+                            <div class="mobile-cert-title">${escaparAtributo(c.curso)}</div>
+                            <div class="mobile-cert-type">${escaparAtributo(c.tipoCertificacion)}</div>
                             <div class="mobile-cert-grid">
                                 <div>
                                     <span class="mobile-cert-label">Registro N°</span><br>
-                                    <span class="mobile-cert-val"><code>${c.codigo}</code></span>
+                                    <span class="mobile-cert-val"><code>${escaparAtributo(c.codigo)}</code></span>
                                 </div>
                                 <div>
                                     <span class="mobile-cert-label">Fecha</span><br>
-                                    <span class="mobile-cert-val">${c.fecha}</span>
+                                    <span class="mobile-cert-val">${escaparAtributo(c.fecha)}</span>
                                 </div>
                                 <div>
                                     <span class="mobile-cert-label">Nota</span><br>
-                                    <span class="mobile-cert-val" style="color: #059669;">${c.nota}</span>
+                                    <span class="mobile-cert-val" style="color: #059669;">${escaparAtributo(c.nota)}</span>
                                 </div>
                             </div>
-                            <button class="btn-table-pdf" style="width: 100%; justify-content: center;" onclick="${accionBoton}" ${!tieneUrl ? 'style="opacity: 0.6; cursor: not-allowed;"' : ''}>
+                            <button class="btn-table-pdf" style="width: 100%; justify-content: center;" data-url="${urlAttr}" onclick="abrirDocumentoCertificado(this)" ${!tieneUrl ? 'style="opacity: 0.6; cursor: not-allowed;"' : ''}>
                                 <i class="fa-solid fa-file-pdf"></i> Ver Documento Adjunto
                             </button>
                         </div>
@@ -602,11 +611,21 @@ function hacerPeticionJSONP(urlParams, callbackName) {
             }
         }
 
+        function abrirDocumentoCertificado(btnElement) {
+            const url = obtenerUrlSegura(btnElement.getAttribute("data-url"));
+            if (!url) {
+                alert("No hay un documento adjunto disponible para este certificado.");
+                return;
+            }
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
         function crearTarjetaHTML(res) {
             const fechaHoy = obtenerFechaActual();
-            const textoResolucion = res.urlResolucion 
-                ? `<a href="${res.urlResolucion}" target="_blank" style="color: var(--primary-color); font-weight: 600;">${res.resolucion} <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a>`
-                : res.resolucion;
+            const urlRes = obtenerUrlSegura(res.urlResolucion);
+            const textoResolucion = urlRes
+                ? `<a href="${escaparAtributo(urlRes)}" target="_blank" rel="noopener noreferrer" style="color: var(--primary-color); font-weight: 600;">${escaparAtributo(res.resolucion)} <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a>`
+                : escaparAtributo(res.resolucion);
 
             return `
                 <div class="report-toolbar">
@@ -619,23 +638,23 @@ function hacerPeticionJSONP(urlParams, callbackName) {
                 </div>
                 <div class="result-card valido" style="border-radius: 0 0 0.5rem 0.5rem;">
                     <div class="result-header-banner">
-                        <div class="status-title"><i class="fa-solid fa-circle-check"></i> ${res.tipoCertificacion}</div>
-                        <span class="status-badge">${res.estado}</span>
+                        <div class="status-title"><i class="fa-solid fa-circle-check"></i> ${escaparAtributo(res.tipoCertificacion)}</div>
+                        <span class="status-badge">${escaparAtributo(res.estado)}</span>
                     </div>
                     <div class="result-body">
-                        <div class="cert-target-name">${res.nombre}</div>
-                        <div class="cert-target-course">${res.curso}</div>
+                        <div class="cert-target-name">${escaparAtributo(res.nombre)}</div>
+                        <div class="cert-target-course">${escaparAtributo(res.curso)}</div>
                         <div class="details-grid">
-                            <div class="detail-item"><span class="detail-label">Registro N°</span><span class="detail-value">${res.codigo}</span></div>
-                            <div class="detail-item"><span class="detail-label">N° Documento</span><span class="detail-value">${res.documento}</span></div>
+                            <div class="detail-item"><span class="detail-label">Registro N°</span><span class="detail-value">${escaparAtributo(res.codigo)}</span></div>
+                            <div class="detail-item"><span class="detail-label">N° Documento</span><span class="detail-value">${escaparAtributo(res.documento)}</span></div>
                             <div class="detail-item"><span class="detail-label">N° Resolución</span><span class="detail-value">${textoResolucion}</span></div>
-                            <div class="detail-item"><span class="detail-label">Fecha Emisión</span><span class="detail-value">${res.fecha}</span></div>
-                            <div class="detail-item"><span class="detail-label">Calificación</span><span class="detail-value">${res.nota}</span></div>
+                            <div class="detail-item"><span class="detail-label">Fecha Emisión</span><span class="detail-value">${escaparAtributo(res.fecha)}</span></div>
+                            <div class="detail-item"><span class="detail-label">Calificación</span><span class="detail-value">${escaparAtributo(res.nota)}</span></div>
                         </div>
                     </div>
                     <div class="result-footer">
                         <span>Consulta realizada el ${fechaHoy}</span>
-                        <button class="btn-action" onclick="descargarPDF('${res.codigo}', this)">
+                        <button class="btn-action" onclick="descargarPDF('${escaparAtributo(res.codigo)}', this)">
                             <i class="fa-solid fa-file-pdf"></i> Descargar PDF
                         </button>
                     </div>
@@ -661,7 +680,7 @@ function hacerPeticionJSONP(urlParams, callbackName) {
                     <div class="result-header-banner">
                         <div class="status-title" style="color:var(--error-color);"><i class="fa-solid fa-circle-xmark"></i> NO SE ENCONTRÓ RESULTADO</div>
                     </div>
-                    <div class="result-body"><p class="detail-value">${msj}</p></div>
+                    <div class="result-body"><p class="detail-value">${escaparAtributo(msj)}</p></div>
                 </div>
             `;
         }
