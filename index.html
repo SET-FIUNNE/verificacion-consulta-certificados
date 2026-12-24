@@ -16,9 +16,10 @@
             --success-color: #059669;
             --error-color: #dc2626;
             --bg-color: #f8fafc;
-            --card-bg: #ffffff;
+            --surface-color: #ffffff;
             --text-main: #0f172a;
             --text-muted: #64748b;
+            --border-soft: #e2e8f0;
             --base-font-size: 16px;
         }
 
@@ -40,12 +41,12 @@
             padding: 0.85rem 1.5rem;
             display: flex;
             align-items: center;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
         }
 
         .header-container { 
             width: 100%; 
-            max-width: 95%; 
+            max-width: 96%; 
             margin: 0 auto; 
             display: flex; 
             align-items: center; 
@@ -55,37 +56,31 @@
         .header-logo-title {
             margin-left: auto;
             text-align: right;
-            margin-top: 0;
-            margin-bottom: 0;
             color: #FFFFFF;
+            font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+            font-weight: 700;
         }
 
-        .container { 
-            width: 98% !important;
-            max-width: 98% !important;
-            margin: 1rem auto;
-            padding: 0;
+        /* Flujo continuo sin tarjeta flotante */
+        .page-flow {
+            width: 100%;
             flex: 1;
+            display: flex;
+            flex-direction: column;
         }
 
-        .card {
-            background-color: var(--card-bg);
-            border-radius: 0.75rem;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            padding: 1.5rem 1rem;
-            text-align: center;
-            width: 100% !important;
-            max-width: 100% !important;
+        .search-band {
+            background-color: var(--surface-color);
+            border-bottom: 1px solid var(--border-soft);
+            padding: 1.5rem;
         }
-
-        h1 { font-size: clamp(1.25rem, 3vw, 1.5rem); font-weight: 700; color: var(--text-main); margin-bottom: 1rem; }
 
         .search-wrapper { 
             display: flex;
             flex-direction: column;
             gap: 0.75rem;
-            margin: 0 auto 1.5rem auto;
-            max-width: 600px;
+            margin: 0 auto;
+            max-width: 620px;
             width: 100%;
         }
 
@@ -95,11 +90,12 @@
             flex: 1;
             min-width: 0;
             padding: 0.75rem 1rem;
-            border: 2px solid #e2e8f0;
-            border-radius: 0.5rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 0.375rem;
             font-size: 0.95rem;
             outline: none;
             transition: border-color 0.2s;
+            background-color: #ffffff;
         }
 
         input[type="text"]:focus { border-color: var(--primary-color); }
@@ -109,7 +105,7 @@
             color: white;
             border: none;
             padding: 0.75rem 1.25rem;
-            border-radius: 0.5rem;
+            border-radius: 0.375rem;
             font-size: 0.95rem;
             font-weight: 600;
             cursor: pointer;
@@ -118,16 +114,16 @@
         }
 
         button.btn-primary:hover { background-color: var(--primary-hover); }
-        .btn-alt { background-color: #053742 !important; }
+        .btn-alt { background-color: var(--header-bg) !important; }
 
-        .divider { display: flex; align-items: center; text-align: center; color: var(--text-muted); font-size: 0.8rem; font-weight: 600; margin: 0.25rem 0; }
-        .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid #e2e8f0; }
-        .divider span { padding: 0 0.5rem; }
+        .divider { display: flex; align-items: center; text-align: center; color: var(--text-muted); font-size: 0.78rem; font-weight: 600; margin: 0.15rem 0; }
+        .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--border-soft); }
+        .divider span { padding: 0 0.65rem; }
 
         .loader {
             display: none;
-            margin: 1.25rem auto;
-            border: 4px solid #f3f3f3;
+            margin: 2rem auto;
+            border: 4px solid #e2e8f0;
             border-top: 4px solid var(--primary-color);
             border-radius: 50%;
             width: 2.25rem;
@@ -137,93 +133,210 @@
 
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-        #resultado { margin-top: 1.5rem; text-align: left; display: none; }
-
-        .result-card { border-radius: 0.75rem; border: 1px solid #e2e8f0; overflow: hidden; background: #fff; margin-bottom: 1rem; }
-        .result-card.valido { border-top: 4px solid var(--success-color); }
-        .result-card.invalido { border-top: 4px solid var(--error-color); }
-        .result-header-banner { padding: 1.25rem; background-color: #f8fafc; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; }
-        .status-title { display: flex; align-items: center; gap: 0.625rem; font-size: 1.05rem; font-weight: 700; color: var(--success-color); }
-        .status-badge { font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 9999px; background-color: #d1fae5; color: #047857; text-transform: uppercase; }
-        .result-body { padding: 1.25rem; }
-        .cert-target-name { font-size: 1.2rem; font-weight: 700; color: var(--text-main); }
-        .cert-target-course { font-size: 0.95rem; color: var(--primary-color); font-weight: 600; margin-bottom: 1rem; }
-        .details-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-        .detail-item { display: flex; flex-direction: column; }
-        .detail-label { font-size: 0.75rem; text-transform: uppercase; font-weight: 600; color: var(--text-muted); }
-        .detail-value { font-size: 0.9rem; font-weight: 500; }
-        .result-footer { padding: 0.85rem 1.25rem; background-color: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--text-muted); }
-
-        .btn-action {
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 0.4rem 0.85rem;
-            border-radius: 0.375rem;
-            font-size: 0.8rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
+        #resultado {
+            width: 100%;
+            display: none;
+            background-color: var(--surface-color);
+            border-bottom: 1px solid var(--border-soft);
         }
 
-        .hidden { display: none !important; }
-
-        .report-toolbar {
+        /* Bloque continuo sin bordes exteriores ni sombras */
+        .sheet-topbar {
+            background-color: var(--header-bg);
+            color: #ffffff;
+            padding: 0.85rem 1.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 0.75rem;
+        }
+
+        .sheet-topbar-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        .sheet-status-strip {
+            background-color: #ecfdf5;
+            border-bottom: 1px solid #a7f3d0;
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .status-title {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--success-color);
+        }
+
+        .status-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.25rem 0.7rem;
+            border-radius: 0.25rem;
+            background-color: var(--success-color);
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .sheet-body { padding: 1.5rem; }
+
+        .identity-block {
+            border-left: 4px solid var(--header-bg);
+            padding-left: 1rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .cert-target-name { font-size: 1.35rem; font-weight: 700; color: var(--text-main); line-height: 1.25; }
+        .cert-target-course { font-size: 0.95rem; color: var(--primary-color); font-weight: 600; margin-top: 0.2rem; text-transform: uppercase; }
+
+        .meta-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-top: 1px solid var(--border-soft);
+        }
+
+        .meta-table td {
+            width: 50%;
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid var(--border-soft);
+            vertical-align: top;
+        }
+
+        .meta-table td:first-child { padding-left: 0; }
+        .meta-table td:last-child { padding-right: 0; }
+
+        .detail-label {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+            margin-bottom: 0.3rem;
+        }
+
+        .detail-value { font-size: 0.95rem; font-weight: 600; color: var(--text-main); }
+
+        .code-pill {
+            display: inline-block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.82rem;
             background-color: #f1f5f9;
-            padding: 0.75rem 1rem;
             border: 1px solid #cbd5e1;
-            border-bottom: none;
-            border-radius: 0.5rem 0.5rem 0 0;
-            gap: 0.5rem;
+            color: #0f172a;
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.25rem;
+        }
+
+        .sheet-footer {
+            padding: 0.9rem 1.5rem;
+            background-color: #f8fafc;
+            border-top: 1px solid var(--border-soft);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .btn-action {
+            background-color: var(--header-bg);
+            color: white;
+            border: none;
+            padding: 0.52rem 1rem;
+            border-radius: 0.375rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            white-space: nowrap;
+        }
+
+        .btn-action:hover { background-color: var(--primary-hover); }
+
+        .btn-secundario {
+            background-color: #ffffff;
+            color: var(--header-bg);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 0.4rem 0.85rem;
+            border-radius: 0.375rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+        }
+
+        .btn-secundario:hover { background-color: #f1f5f9; }
+
+        .hidden { display: none !important; }
+
+        /* Tabla DNI integrada de borde a borde */
+        .sheet-submeta {
+            padding: 0.75rem 1.5rem;
+            background-color: #f8fafc;
+            border-bottom: 1px solid var(--border-soft);
+            font-size: 0.85rem;
+            color: var(--text-muted);
         }
 
         .table-container-contable {
             width: 100%;
             overflow-x: auto;
-            border: 1px solid #cbd5e1;
-            border-radius: 0 0 0.5rem 0.5rem;
         }
 
         .cert-table-contable {
             width: 100%;
             border-collapse: collapse;
             text-align: left;
-            font-size: 0.85rem;
+            font-size: 0.86rem;
             background-color: #ffffff;
-            table-layout: auto;
         }
 
         .cert-table-contable th {
             background-color: #0f172a;
             color: #ffffff;
-            padding: 0.65rem 0.85rem;
+            padding: 0.75rem 1rem;
             font-weight: 700;
             text-transform: uppercase;
             font-size: 0.75rem;
             letter-spacing: 0.05em;
-            border-right: 1px solid #334155;
+            border-bottom: 1px solid #334155;
         }
 
         .cert-table-contable td {
-            padding: 0.6rem 0.85rem;
-            border-bottom: 1px solid #e2e8f0;
-            border-right: 1px solid #f1f5f9;
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--border-soft);
             color: #1e293b;
             vertical-align: middle;
         }
 
         .cert-table-contable tbody tr:nth-child(even) { background-color: #f8fafc; }
-        .cert-table-contable tbody tr:hover { background-color: #e2e8f0; }
+        .cert-table-contable tbody tr:hover { background-color: #f1f5f9; }
 
         .btn-table-pdf {
             background-color: var(--primary-color);
             color: white;
             border: none;
-            padding: 0.4rem 0.75rem;
+            padding: 0.45rem 0.8rem;
             border-radius: 0.375rem;
             font-size: 0.8rem;
             font-weight: 600;
@@ -232,71 +345,51 @@
             align-items: center;
             gap: 0.35rem;
             white-space: nowrap;
-            transition: background-color 0.2s;
         }
 
         .btn-table-pdf:hover { background-color: var(--primary-hover); }
 
-        .btn-secundario {
-            background-color: #475569;
-            color: white;
-            border: none;
-            padding: 0.4rem 0.85rem;
-            border-radius: 0.375rem;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            white-space: nowrap;
-        }
-
-        .btn-secundario:hover { background-color: #334155; }
-
         .mobile-cards-container {
             display: none;
             flex-direction: column;
-            gap: 0.85rem;
-            margin-top: 0.5rem;
         }
 
         .mobile-cert-card {
             background: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-left: 4px solid var(--primary-color);
-            border-radius: 0.5rem;
-            padding: 1rem;
-            text-align: left;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+            border-bottom: 1px solid var(--border-soft);
+            border-left: 4px solid var(--header-bg);
+            padding: 1rem 1.25rem;
         }
 
-        .mobile-cert-title { font-weight: 700; color: #0f172a; font-size: 0.95rem; margin-bottom: 0.25rem; }
-        .mobile-cert-type { font-size: 0.75rem; color: #64748b; margin-bottom: 0.75rem; }
+        .mobile-cert-title { font-weight: 700; color: var(--text-main); font-size: 0.95rem; margin-bottom: 0.25rem; }
+        .mobile-cert-type { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.75rem; }
         .mobile-cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; font-size: 0.8rem; margin-bottom: 0.75rem; }
-        .mobile-cert-label { color: #64748b; font-size: 0.7rem; text-transform: uppercase; font-weight: 600; }
-        .mobile-cert-val { font-weight: 600; color: #0f172a; }
+        .mobile-cert-label { color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; font-weight: 600; }
 
-        footer { text-align: center; padding: 1.25rem; font-size: 0.8125rem; color: var(--text-muted); }
+        .error-strip {
+            background-color: #fef2f2;
+            border-bottom: 1px solid #fecaca;
+            border-left: 4px solid var(--error-color);
+            padding: 1.15rem 1.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.25rem 1.5rem;
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+            background-color: var(--bg-color);
+        }
 
         @media (max-width: 768px) {
             .header-container { flex-direction: column; text-align: center; gap: 0.5rem; }
             .header-logo { height: 48px; }
             .header-logo-title { margin-left: 0; text-align: center; font-size: 1.1rem; }
-            
             .search-box { flex-direction: column; }
             button.btn-primary { width: 100%; }
-
-            .details-grid { grid-template-columns: 1fr; }
-            .result-footer { flex-direction: column; gap: 0.75rem; align-items: flex-start; }
-
-            .report-toolbar {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.75rem;
-            }
-            .btn-secundario { width: 100%; justify-content: center; }
-
+            .sheet-topbar, .sheet-status-strip, .sheet-footer { flex-direction: column; align-items: flex-start; }
+            .meta-table td { display: block; width: 100%; padding-left: 0 !important; padding-right: 0 !important; }
+            .btn-action, .btn-secundario { width: 100%; justify-content: center; }
             .table-container-contable { display: none; }
             .mobile-cards-container { display: flex; }
         }
@@ -311,9 +404,8 @@
         </div>
     </header>
 
-    <div class="container">
-        <div class="card">
-            
+    <main class="page-flow">
+        <section class="search-band">
             <div class="search-wrapper">
                 <div class="search-box">
                     <input type="text" id="codigoInput" placeholder="INGRESE REGISTRO N° O CÓDIGO INTERNO" autocomplete="off">
@@ -327,11 +419,11 @@
                     <button class="btn-primary btn-alt" onclick="consultarDNI()">Buscar por DNI</button>
                 </div>
             </div>
+        </section>
 
-            <div class="loader" id="loader"></div>
-            <div id="resultado"></div>
-        </div>
-    </div>
+        <div class="loader" id="loader"></div>
+        <section id="resultado"></section>
+    </main>
 
     <footer>
         <p>© 2026. Secretaría de Extensión y Transferencia. Facultad de Ingeniería - UNNE.</p>
@@ -361,7 +453,6 @@
             return /^https?:\/\//i.test(limpia) ? limpia : "";
         }
 
-        // Función JSONP con bypass de sesión de Google para navegadores móviles
         function hacerPeticionJSONP(urlParams, callbackName) {
             const viejoScript = document.getElementById("jsonp-script");
             if (viejoScript) viejoScript.remove();
@@ -442,10 +533,10 @@
         function mostrarResultadoCodigo(res) {
             finalizarCarga();
             const div = document.getElementById("resultado");
-            const buscadorWrapper = document.querySelector(".search-wrapper");
+            const searchBand = document.querySelector(".search-band");
             
             if (res && res.encontrado) {
-                if (buscadorWrapper) buscadorWrapper.classList.add("hidden");
+                if (searchBand) searchBand.classList.add("hidden");
                 div.innerHTML = crearTarjetaHTML(res);
             } else {
                 div.innerHTML = crearMensajeError(res ? res.mensaje : "Ocurrió un error en la búsqueda.");
@@ -455,54 +546,14 @@
         function convertirFechaATimestamp(fechaStr) {
             if (!fechaStr) return 0;
             const str = String(fechaStr).toLowerCase().trim();
-
             const matchNum = str.match(/^(\d{1,4})[\/\-](\d{1,2})[\/\-](\d{1,4})$/);
             if (matchNum) {
                 let p1 = parseInt(matchNum[1], 10);
                 let p2 = parseInt(matchNum[2], 10);
                 let p3 = parseInt(matchNum[3], 10);
-
-                if (p1 > 1000) {
-                    return new Date(p1, p2 - 1, p3).getTime();
-                } else if (p3 > 1000) {
-                    return new Date(p3, p2 - 1, p1).getTime();
-                }
+                if (p1 > 1000) return new Date(p1, p2 - 1, p3).getTime();
+                if (p3 > 1000) return new Date(p3, p2 - 1, p1).getTime();
             }
-
-            const meses = {
-                'enero': 0, 'ene': 0, 'january': 0, 'jan': 0,
-                'febrero': 1, 'feb': 1, 'february': 1,
-                'marzo': 2, 'mar': 2, 'march': 2,
-                'abril': 3, 'abr': 3, 'april': 3, 'apr': 3,
-                'mayo': 4, 'may': 4,
-                'junio': 5, 'jun': 5, 'june': 5,
-                'julio': 6, 'jul': 6, 'july': 6,
-                'agosto': 7, 'ago': 7, 'august': 7, 'aug': 7,
-                'septiembre': 8, 'sep': 8, 'setiembre': 8, 'september': 8,
-                'octubre': 9, 'oct': 9, 'october': 9,
-                'noviembre': 10, 'nov': 10, 'november': 10,
-                'diciembre': 11, 'dic': 11, 'december': 11, 'dec': 11
-            };
-
-            let dia = 1, mes = 0, anio = 1970;
-            
-            const anioMatch = str.match(/\b(19\d\d|20\d\d)\b/);
-            if (anioMatch) anio = parseInt(anioMatch[0], 10);
-
-            const diaMatch = str.match(/\b([1-9]|[12]\d|3[01])\b/);
-            if (diaMatch) dia = parseInt(diaMatch[0], 10);
-
-            let mesEncontrado = false;
-            for (const [nombre, idx] of Object.entries(meses)) {
-                if (str.includes(nombre)) {
-                    mes = idx;
-                    mesEncontrado = true;
-                    break;
-                }
-            }
-
-            if (mesEncontrado) return new Date(anio, mes, dia).getTime();
-
             const parsed = Date.parse(str);
             return isNaN(parsed) ? 0 : parsed;
         }
@@ -510,7 +561,7 @@
         function mostrarResultadosDNI(res) {
             finalizarCarga();
             const div = document.getElementById("resultado");
-            const buscadorWrapper = document.querySelector(".search-wrapper");
+            const searchBand = document.querySelector(".search-band");
             
             if (!res) {
                 div.innerHTML = crearMensajeError("No se recibió respuesta del servidor. Intente nuevamente.");
@@ -518,34 +569,32 @@
             }
 
             if (res.encontrado && Array.isArray(res.certificados)) {
-                if (buscadorWrapper) buscadorWrapper.classList.add("hidden");
-
-                res.certificados.sort((a, b) => {
-                    const timeA = convertirFechaATimestamp(a.fecha);
-                    const timeB = convertirFechaATimestamp(b.fecha);
-                    return timeB - timeA;
-                });
+                if (searchBand) searchBand.classList.add("hidden");
+                res.certificados.sort((a, b) => convertirFechaATimestamp(b.fecha) - convertirFechaATimestamp(a.fecha));
+                const fechaHoy = obtenerFechaActual();
 
                 let html = `
-                    <div class="report-toolbar">
-                        <div>
-                            <strong style="color: #0f172a; font-size: 0.95rem;">REGISTRO DE CERTIFICACIONES</strong><br>
-                            <span style="font-size:0.8rem; color:#64748b;">NOMBRE: <b>${escaparAtributo(res.persona)}</b> — DNI: <b>${escaparAtributo(res.dni)}</b></span>
+                    <div class="sheet-topbar">
+                        <div class="sheet-topbar-title">
+                            <i class="fa-solid fa-table-list"></i>
+                            REGISTRO DE CERTIFICACIONES
                         </div>
                         <button class="btn-secundario" onclick="nuevaBusqueda()">
                             <i class="fa-solid fa-magnifying-glass"></i> Nueva Búsqueda
                         </button>
                     </div>
-
+                    <div class="sheet-submeta">
+                        Titular: <strong style="color: var(--text-main);">${escaparAtributo(res.persona)}</strong> — DNI: <strong style="color: var(--text-main);">${escaparAtributo(res.dni)}</strong> — Total: <strong style="color: var(--text-main);">${res.certificados.length}</strong>
+                    </div>
                     <div class="table-container-contable">
                         <table class="cert-table-contable">
                             <thead>
                                 <tr>
-                                    <th style="width: 3%; text-align: center;">#</th>
-                                    <th style="width: 15%;">Registro N°</th>
-                                    <th style="width: 42%;">Denominación del Curso / Capacitación</th>
-                                    <th style="width: 18%;">Fecha Emisión</th>
-                                    <th style="width: 10%;">Calificación Final obtenida</th>
+                                    <th style="width: 4%; text-align: center;">#</th>
+                                    <th style="width: 18%;">Registro N°</th>
+                                    <th style="width: 40%;">Denominación del Curso / Capacitación</th>
+                                    <th style="width: 16%;">Fecha Emisión</th>
+                                    <th style="width: 10%;">Calificación</th>
                                     <th style="width: 12%; text-align: center;">Documento</th>
                                 </tr>
                             </thead>
@@ -559,22 +608,16 @@
                     const tieneUrl = Boolean(urlCert);
                     const urlAttr = escaparAtributo(urlCert);
                     const nuevoRegHtml = c.nuevoRegistro
-                        ? `<br><small style="color: #64748b;">Int.: <code>${escaparAtributo(c.nuevoRegistro)}</code></small>`
+                        ? `<br><small style="color: var(--text-muted);">Int.: <span class="code-pill">${escaparAtributo(c.nuevoRegistro)}</span></small>`
                         : "";
 
                     html += `
                         <tr>
-                            <td style="text-align: center; font-weight: 600; color: #64748b;">${index + 1}</td>
-                            <td>
-                                <code style="font-weight: 700; color: #0f172a;">${escaparAtributo(c.codigo)}</code>
-                                ${nuevoRegHtml}
-                            </td>
-                            <td>
-                                <strong style="color: #0f172a;">${escaparAtributo(c.curso)}</strong><br>
-                                <small style="color: #64748b;">${escaparAtributo(c.tipoCertificacion)}</small>
-                            </td>
+                            <td style="text-align: center; font-weight: 600; color: var(--text-muted);">${index + 1}</td>
+                            <td><code style="font-weight: 700; color: var(--text-main);">${escaparAtributo(c.codigo)}</code>${nuevoRegHtml}</td>
+                            <td><strong style="color: var(--text-main);">${escaparAtributo(c.curso)}</strong><br><small style="color: var(--text-muted);">${escaparAtributo(c.tipoCertificacion)}</small></td>
                             <td>${escaparAtributo(c.fecha)}</td>
-                            <td><b style="color: #059669;">${escaparAtributo(c.nota)}</b></td>
+                            <td><b style="color: var(--success-color);">${escaparAtributo(c.nota)}</b></td>
                             <td style="text-align: center;">
                                 <button class="btn-table-pdf" data-url="${urlAttr}" onclick="abrirDocumentoCertificado(this)" ${!tieneUrl ? 'style="opacity: 0.6; cursor: not-allowed;"' : ''}>
                                     <i class="fa-solid fa-file-pdf"></i> Ver Documento
@@ -588,19 +631,9 @@
                             <div class="mobile-cert-title">${escaparAtributo(c.curso)}</div>
                             <div class="mobile-cert-type">${escaparAtributo(c.tipoCertificacion)}</div>
                             <div class="mobile-cert-grid">
-                                <div>
-                                    <span class="mobile-cert-label">Registro N°</span><br>
-                                    <span class="mobile-cert-val"><code>${escaparAtributo(c.codigo)}</code></span>
-                                    ${nuevoRegHtml}
-                                </div>
-                                <div>
-                                    <span class="mobile-cert-label">Fecha</span><br>
-                                    <span class="mobile-cert-val">${escaparAtributo(c.fecha)}</span>
-                                </div>
-                                <div>
-                                    <span class="mobile-cert-label">Nota</span><br>
-                                    <span class="mobile-cert-val" style="color: #059669;">${escaparAtributo(c.nota)}</span>
-                                </div>
+                                <div><span class="mobile-cert-label">Registro N°</span><br><code>${escaparAtributo(c.codigo)}</code>${nuevoRegHtml}</div>
+                                <div><span class="mobile-cert-label">Fecha</span><br><b>${escaparAtributo(c.fecha)}</b></div>
+                                <div><span class="mobile-cert-label">Nota</span><br><b style="color: var(--success-color);">${escaparAtributo(c.nota)}</b></div>
                             </div>
                             <button class="btn-table-pdf" style="width: 100%; justify-content: center;" data-url="${urlAttr}" onclick="abrirDocumentoCertificado(this)" ${!tieneUrl ? 'style="opacity: 0.6; cursor: not-allowed;"' : ''}>
                                 <i class="fa-solid fa-file-pdf"></i> Ver Documento Adjunto
@@ -612,7 +645,16 @@
                 html += `</tbody></table></div>`;
                 htmlMobile += `</div>`;
 
-                div.innerHTML = html + htmlMobile;
+                const footerHtml = `
+                    <div class="sheet-footer">
+                        <span>Consulta realizada el ${fechaHoy}</span>
+                        <button class="btn-secundario" style="color: var(--text-main); border-color: #cbd5e1;" onclick="nuevaBusqueda()">
+                            <i class="fa-solid fa-magnifying-glass"></i> Nueva Búsqueda
+                        </button>
+                    </div>
+                `;
+
+                div.innerHTML = html + htmlMobile + footerHtml;
             } else {
                 div.innerHTML = crearMensajeError(res ? res.mensaje : "Ocurrió un error en la búsqueda.");
             }
@@ -634,52 +676,75 @@
                 ? `<a href="${escaparAtributo(urlRes)}" target="_blank" rel="noopener noreferrer" style="color: var(--primary-color); font-weight: 600;">${escaparAtributo(res.resolucion)} <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i></a>`
                 : escaparAtributo(res.resolucion);
 
-            const nuevoRegistroItem = res.nuevoRegistro
-                ? `<div class="detail-item"><span class="detail-label">Código Interno / Nuevo Registro</span><span class="detail-value"><code>${escaparAtributo(res.nuevoRegistro)}</code></span></div>`
-                : "";
+            const nuevoRegistroCelda = res.nuevoRegistro
+                ? `<span class="code-pill">${escaparAtributo(res.nuevoRegistro)}</span>`
+                : `<span style="color: var(--text-muted);">No asignado</span>`;
 
             return `
-                <div class="report-toolbar">
-                    <div>
-                        <strong style="color: #0f172a; font-size: 1rem;">RESULTADO DE VALIDACIÓN DE CONSTANCIA</strong>
+                <div class="sheet-topbar">
+                    <div class="sheet-topbar-title">
+                        <i class="fa-solid fa-shield-check"></i>
+                        RESULTADO DE VALIDACIÓN DE CONSTANCIA
                     </div>
                     <button class="btn-secundario" onclick="nuevaBusqueda()">
                         <i class="fa-solid fa-magnifying-glass"></i> Nueva Búsqueda
                     </button>
                 </div>
-                <div class="result-card valido" style="border-radius: 0 0 0.5rem 0.5rem;">
-                    <div class="result-header-banner">
-                        <div class="status-title"><i class="fa-solid fa-circle-check"></i> ${escaparAtributo(res.tipoCertificacion)}</div>
-                        <span class="status-badge">${escaparAtributo(res.estado)}</span>
-                    </div>
-                    <div class="result-body">
+                <div class="sheet-status-strip">
+                    <div class="status-title"><i class="fa-solid fa-circle-check"></i> ${escaparAtributo(res.tipoCertificacion)}</div>
+                    <span class="status-badge">${escaparAtributo(res.estado)}</span>
+                </div>
+                <div class="sheet-body">
+                    <div class="identity-block">
                         <div class="cert-target-name">${escaparAtributo(res.nombre)}</div>
                         <div class="cert-target-course">${escaparAtributo(res.curso)}</div>
-                        <div class="details-grid">
-                            <div class="detail-item"><span class="detail-label">Registro N° (Original)</span><span class="detail-value">${escaparAtributo(res.codigo)}</span></div>
-                            <div class="detail-item"><span class="detail-label">N° Documento</span><span class="detail-value">${escaparAtributo(res.documento)}</span></div>
-                            ${nuevoRegistroItem}
-                            <div class="detail-item"><span class="detail-label">N° Resolución</span><span class="detail-value">${textoResolucion}</span></div>
-                            <div class="detail-item"><span class="detail-label">Fecha Emisión</span><span class="detail-value">${escaparAtributo(res.fecha)}</span></div>
-                            <div class="detail-item"><span class="detail-label">Calificación</span><span class="detail-value">${escaparAtributo(res.nota)}</span></div>
-                        </div>
                     </div>
-                    <div class="result-footer">
-                        <span>Consulta realizada el ${fechaHoy}</span>
-                        <button class="btn-action" onclick="descargarPDF('${escaparAtributo(res.codigo)}', this)">
-                            <i class="fa-solid fa-file-pdf"></i> Descargar PDF
-                        </button>
-                    </div>
+                    <table class="meta-table">
+                        <tr>
+                            <td>
+                                <span class="detail-label">Registro N° (Original)</span>
+                                <span class="detail-value">${escaparAtributo(res.codigo)}</span>
+                            </td>
+                            <td>
+                                <span class="detail-label">N° Documento</span>
+                                <span class="detail-value">${escaparAtributo(res.documento)}</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="detail-label">Código Interno / Nuevo Registro</span>
+                                ${nuevoRegistroCelda}
+                            </td>
+                            <td>
+                                <span class="detail-label">N° Resolución</span>
+                                <span class="detail-value">${textoResolucion}</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="detail-label">Fecha Emisión</span>
+                                <span class="detail-value">${escaparAtributo(res.fecha)}</span>
+                            </td>
+                            <td>
+                                <span class="detail-label">Calificación</span>
+                                <span class="detail-value">${escaparAtributo(res.nota)}</span>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="sheet-footer">
+                    <span>Consulta realizada el ${fechaHoy}</span>
+                    <button class="btn-action" onclick="descargarPDF('${escaparAtributo(res.codigo)}', this)">
+                        <i class="fa-solid fa-file-pdf"></i> Descargar PDF
+                    </button>
                 </div>
             `;
         }
 
         function nuevaBusqueda() {
-            const buscadorWrapper = document.querySelector(".search-wrapper");
+            const searchBand = document.querySelector(".search-band");
             const div = document.getElementById("resultado");
-            
-            if (buscadorWrapper) buscadorWrapper.classList.remove("hidden");
-            
+            if (searchBand) searchBand.classList.remove("hidden");
             div.style.display = "none";
             div.innerHTML = "";
             document.getElementById("dniInput").value = "";
@@ -688,11 +753,11 @@
 
         function crearMensajeError(msj) {
             return `
-                <div class="result-card invalido">
-                    <div class="result-header-banner">
-                        <div class="status-title" style="color:var(--error-color);"><i class="fa-solid fa-circle-xmark"></i> NO SE ENCONTRÓ RESULTADO</div>
+                <div class="error-strip">
+                    <div class="status-title" style="color:var(--error-color); margin-bottom: 0.35rem;">
+                        <i class="fa-solid fa-circle-xmark"></i> NO SE ENCONTRÓ RESULTADO
                     </div>
-                    <div class="result-body"><p class="detail-value">${escaparAtributo(msj)}</p></div>
+                    <p class="detail-value" style="font-weight: 500;">${escaparAtributo(msj)}</p>
                 </div>
             `;
         }
@@ -700,11 +765,6 @@
         function finalizarCarga() {
             document.getElementById("loader").style.display = "none";
             document.getElementById("resultado").style.display = "block";
-        }
-
-        function mostrarError(err) {
-            finalizarCarga();
-            document.getElementById("resultado").innerHTML = crearMensajeError("No se pudo completar la consulta. Inténtelo más tarde.");
         }
     </script>
 </body>
