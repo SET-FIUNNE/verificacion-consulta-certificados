@@ -38,7 +38,6 @@
             width: 100%;
         }
 
-        /* Encabezado institucional intacto */
         .main-header {
             background-color: var(--header-bg);
             width: 100%;
@@ -47,49 +46,17 @@
             align-items: center;
         }
 
-        .header-container { 
-            width: 100%; 
-            max-width: 96%; 
-            margin: 0 auto; 
-            display: flex; 
-            align-items: center; 
-        }
-
+        .header-container { width: 100%; max-width: 96%; margin: 0 auto; display: flex; align-items: center; }
         .header-logo { height: 72px; width: auto; object-fit: contain; }
-        .header-logo-title {
-            margin-left: auto;
-            text-align: right;
-            color: #FFFFFF;
-            font-size: clamp(1.2rem, 2.4vw, 1.65rem);
-            font-weight: 700;
-        }
+        .header-logo-title { margin-left: auto; text-align: right; color: #FFFFFF; font-size: clamp(1.2rem, 2.4vw, 1.65rem); font-weight: 700; }
 
-        /* Flujo continuo sin tarjeta flotante */
-        .page-flow {
-            width: 100%;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
+        .page-flow { width: 100%; flex: 1; display: flex; flex-direction: column; }
+        .search-band { background-color: var(--surface-color); border-bottom: 1px solid var(--border-soft); padding: 1.5rem; }
 
-        .search-band {
-            background-color: var(--surface-color);
-            border-bottom: 1px solid var(--border-soft);
-            padding: 1.75rem 1.5rem;
-        }
+        .search-wrapper { display: flex; flex-direction: column; gap: 0.75rem; margin: 0 auto; max-width: 720px; width: 100%; }
+        .search-box { display: flex; gap: 0.75rem; width: 100%; flex-wrap: nowrap; }
 
-        .search-wrapper { 
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-            margin: 0 auto;
-            max-width: 640px;
-            width: 100%;
-        }
-
-        .search-box { display: flex; gap: 0.75rem; width: 100%; }
-
-        input[type="text"] {
+        input[type="text"], select.filter-select {
             flex: 1;
             min-width: 0;
             padding: 0.75rem 1rem;
@@ -97,11 +64,12 @@
             border-radius: 0.25rem;
             font-size: 0.95rem;
             outline: none;
-            transition: border-color 0.2s;
             background-color: #ffffff;
+            color: var(--text-main);
         }
 
-        input[type="text"]:focus { border-color: var(--primary-color); }
+        select.filter-select { flex: 0 0 135px; cursor: pointer; }
+        input[type="text"]:focus, select.filter-select:focus { border-color: var(--primary-color); }
 
         button.btn-primary {
             background-color: var(--primary-color);
@@ -112,14 +80,12 @@
             font-size: 0.95rem;
             font-weight: 600;
             cursor: pointer;
-            transition: background-color 0.2s;
             white-space: nowrap;
         }
-
         button.btn-primary:hover { background-color: var(--primary-hover); }
         .btn-alt { background-color: var(--header-bg) !important; }
 
-        .divider { display: flex; align-items: center; text-align: center; color: var(--text-muted); font-size: 0.78rem; font-weight: 600; margin: 0.15rem 0; }
+        .divider { display: flex; align-items: center; text-align: center; color: var(--text-muted); font-size: 0.78rem; font-weight: 600; margin: 0.1rem 0; }
         .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--border-soft); }
         .divider span { padding: 0 0.65rem; }
 
@@ -133,18 +99,10 @@
             height: 2.25rem;
             animation: spin 0.8s linear infinite;
         }
-
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-        #resultado {
-            width: 100%;
-            display: none;
-            background-color: var(--surface-color);
-            border-bottom: 1px solid var(--border-soft);
-            flex: 1;
-        }
+        #resultado { width: 100%; display: none; background-color: var(--surface-color); border-bottom: 1px solid var(--border-soft); flex: 1; }
 
-        /* Barra superior estilo índice de digesto */
         .digest-index-bar {
             background-color: var(--index-bg);
             border-bottom: 1px solid var(--border-strong);
@@ -154,17 +112,7 @@
             align-items: center;
             gap: 1rem;
         }
-
-        .digest-breadcrumb {
-            font-size: 0.82rem;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            color: var(--header-bg);
-            display: flex;
-            align-items: center;
-            gap: 0.55rem;
-        }
+        .digest-breadcrumb { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--header-bg); display: flex; align-items: center; gap: 0.55rem; }
 
         .btn-digest-outline {
             background-color: var(--surface-color);
@@ -180,312 +128,70 @@
             gap: 0.4rem;
             white-space: nowrap;
         }
+        .btn-digest-outline:hover { background-color: #e2e8f0; }
 
-        .btn-digest-outline:hover {
-            background-color: #e2e8f0;
-            border-color: #94a3b8;
-        }
+        .digest-grid { display: grid; grid-template-columns: 300px 1fr; width: 100%; min-height: 420px; }
+        .digest-sidebar { background-color: var(--sidebar-bg); border-right: 1px solid var(--border-soft); padding: 1.5rem 1.75rem; display: flex; flex-direction: column; gap: 1.35rem; }
+        .digest-seal { background-color: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 0.35rem; padding: 0.9rem 1rem; text-align: center; }
+        .digest-seal-status { color: var(--success-color); font-size: 1rem; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 0.45rem; }
+        .digest-seal-sub { color: #047857; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.25rem; }
+        .digest-group-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--header-bg); border-bottom: 1px solid var(--border-strong); padding-bottom: 0.35rem; margin-bottom: 0.65rem; }
+        .digest-meta-row { margin-bottom: 0.75rem; }
+        .digest-meta-label { display: block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.15rem; }
+        .digest-meta-value { font-size: 0.9rem; font-weight: 600; color: var(--text-main); word-break: break-word; }
 
-        /* Layout asimétrico de digesto (barra lateral + cuerpo principal) */
-        .digest-grid {
-            display: grid;
-            grid-template-columns: 300px 1fr;
-            width: 100%;
-            min-height: 420px;
-        }
-
-        .digest-sidebar {
-            background-color: var(--sidebar-bg);
-            border-right: 1px solid var(--border-soft);
-            padding: 1.5rem 1.75rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.35rem;
-        }
-
-        .digest-seal {
-            background-color: #ecfdf5;
-            border: 1px solid #6ee7b7;
-            border-radius: 0.35rem;
-            padding: 0.9rem 1rem;
-            text-align: center;
-        }
-
-        .digest-seal-status {
-            color: var(--success-color);
-            font-size: 1rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.45rem;
-        }
-
-        .digest-seal-sub {
-            color: #047857;
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            margin-top: 0.25rem;
-        }
-
-        .digest-group-title {
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.07em;
-            text-transform: uppercase;
-            color: var(--header-bg);
-            border-bottom: 1px solid var(--border-strong);
-            padding-bottom: 0.35rem;
-            margin-bottom: 0.65rem;
-        }
-
-        .digest-meta-row {
-            margin-bottom: 0.75rem;
-        }
-
-        .digest-meta-row:last-child { margin-bottom: 0; }
-
-        .digest-meta-label {
-            display: block;
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            letter-spacing: 0.04em;
-            margin-bottom: 0.15rem;
-        }
-
-        .digest-meta-value {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--text-main);
-            word-break: break-word;
-        }
-
-        .btn-digest-pdf {
-            background-color: var(--header-bg);
-            color: #ffffff;
-            border: none;
-            padding: 0.7rem 1rem;
-            border-radius: 0.25rem;
-            font-size: 0.86rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            width: 100%;
-            margin-top: auto;
-        }
-
+        .btn-digest-pdf { background-color: var(--header-bg); color: #ffffff; border: none; padding: 0.7rem 1rem; border-radius: 0.25rem; font-size: 0.86rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; margin-top: auto; }
         .btn-digest-pdf:hover { background-color: var(--primary-hover); }
 
-        .digest-main {
-            padding: 1.75rem 2.25rem;
-            background-color: var(--surface-color);
-            min-width: 0;
-        }
+        .digest-main { padding: 1.75rem 2.25rem; background-color: var(--surface-color); min-width: 0; }
+        .digest-doc-badge { display: inline-flex; align-items: center; gap: 0.45rem; background-color: #d1fae5; color: #065f46; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 0.25rem; margin-bottom: 0.9rem; }
+        .digest-recipient { font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(1.65rem, 3vw, 2.25rem); font-weight: 700; color: var(--text-main); line-height: 1.15; margin-bottom: 0.35rem; }
+        .digest-course { font-size: 0.98rem; font-weight: 600; color: var(--primary-color); text-transform: uppercase; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border-soft); margin-bottom: 0.5rem; }
 
-        .digest-doc-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            background-color: #d1fae5;
-            color: #065f46;
-            font-size: 0.76rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            padding: 0.3rem 0.7rem;
-            border-radius: 0.25rem;
-            margin-bottom: 0.9rem;
-        }
+        .digest-ledger { width: 100%; border-collapse: collapse; }
+        .digest-ledger tr { border-bottom: 1px solid var(--border-soft); }
+        .digest-ledger th { width: 34%; text-align: left; padding: 0.95rem 1rem 0.95rem 0; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); }
+        .digest-ledger td { padding: 0.95rem 0; font-size: 0.95rem; font-weight: 600; color: var(--text-main); }
 
-        .digest-recipient {
-            font-family: 'Source Serif 4', Georgia, serif;
-            font-size: clamp(1.65rem, 3vw, 2.25rem);
-            font-weight: 700;
-            color: var(--text-main);
-            line-height: 1.15;
-            margin-bottom: 0.35rem;
-        }
+        .code-pill { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.8rem; background-color: #f1f5f9; border: 1px solid var(--border-strong); color: var(--text-main); padding: 0.18rem 0.5rem; border-radius: 0.25rem; }
+        .digest-legal-note { margin-top: 1.25rem; font-style: italic; font-size: 0.84rem; color: var(--text-muted); }
 
-        .digest-course {
-            font-size: 0.98rem;
-            font-weight: 600;
-            color: var(--primary-color);
-            text-transform: uppercase;
-            letter-spacing: 0.02em;
-            padding-bottom: 1.25rem;
-            border-bottom: 1px solid var(--border-soft);
-            margin-bottom: 0.5rem;
-        }
-
-        .digest-ledger {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .digest-ledger tr {
-            border-bottom: 1px solid var(--border-soft);
-        }
-
-        .digest-ledger th {
-            width: 34%;
-            text-align: left;
-            padding: 0.95rem 1rem 0.95rem 0;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: var(--text-muted);
-            vertical-align: middle;
-        }
-
-        .digest-ledger td {
-            padding: 0.95rem 0;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--text-main);
-            vertical-align: middle;
-        }
-
-        .code-pill {
-            display: inline-block;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.82rem;
-            background-color: #f1f5f9;
-            border: 1px solid var(--border-strong);
-            color: var(--text-main);
-            padding: 0.22rem 0.55rem;
-            border-radius: 0.25rem;
-        }
-
-        .digest-legal-note {
-            margin-top: 1.25rem;
-            font-style: italic;
-            font-size: 0.84rem;
-            color: var(--text-muted);
-        }
-
-        /* Vista DNI estilo digesto */
-        .digest-table-wrap {
-            width: 100%;
-            overflow-x: auto;
-        }
-
-        .digest-table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 0.86rem;
-            background-color: var(--surface-color);
-        }
-
-        .digest-table th {
-            background-color: var(--index-bg);
-            color: var(--header-bg);
-            padding: 0.75rem 1rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            font-size: 0.74rem;
-            letter-spacing: 0.05em;
-            border-bottom: 1.5px solid var(--border-strong);
-            border-right: 1px solid var(--border-soft);
-        }
-
-        .digest-table th:last-child { border-right: none; }
-
-        .digest-table td {
-            padding: 0.85rem 1rem;
-            border-bottom: 1px solid var(--border-soft);
-            border-right: 1px solid #f1f5f9;
-            color: var(--text-main);
-            vertical-align: middle;
-        }
-
-        .digest-table td:last-child { border-right: none; }
+        .digest-table-wrap { width: 100%; overflow-x: auto; }
+        .digest-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.86rem; background-color: var(--surface-color); }
+        .digest-table th { background-color: var(--index-bg); color: var(--header-bg); padding: 0.75rem 1rem; font-weight: 700; text-transform: uppercase; font-size: 0.74rem; border-bottom: 1.5px solid var(--border-strong); border-right: 1px solid var(--border-soft); }
+        .digest-table td { padding: 0.85rem 1rem; border-bottom: 1px solid var(--border-soft); border-right: 1px solid #f1f5f9; color: var(--text-main); vertical-align: middle; }
         .digest-table tbody tr:nth-child(even) { background-color: var(--sidebar-bg); }
-        .digest-table tbody tr:hover { background-color: #f1f5f9; }
 
-        .btn-table-pdf {
-            background-color: var(--header-bg);
-            color: #ffffff;
-            border: none;
-            padding: 0.45rem 0.8rem;
-            border-radius: 0.25rem;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            white-space: nowrap;
-        }
-
+        .btn-table-pdf { background-color: var(--header-bg); color: #ffffff; border: none; padding: 0.45rem 0.8rem; border-radius: 0.25rem; font-size: 0.8rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
         .btn-table-pdf:hover { background-color: var(--primary-hover); }
 
-        .digest-audit-strip {
-            padding: 0.75rem 1.75rem;
-            background-color: var(--sidebar-bg);
-            border-top: 1px solid var(--border-soft);
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.75rem;
-        }
+        .digest-audit-strip { padding: 0.75rem 1.75rem; background-color: var(--sidebar-bg); border-top: 1px solid var(--border-soft); font-size: 0.82rem; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
 
         .mobile-cards-container { display: none; flex-direction: column; }
-        .mobile-cert-card {
-            background: var(--surface-color);
-            border-bottom: 1px solid var(--border-soft);
-            border-left: 4px solid var(--header-bg);
-            padding: 1rem 1.25rem;
-        }
+        .mobile-cert-card { background: var(--surface-color); border-bottom: 1px solid var(--border-soft); border-left: 4px solid var(--header-bg); padding: 1rem 1.25rem; }
         .mobile-cert-title { font-weight: 700; color: var(--text-main); font-size: 0.95rem; margin-bottom: 0.25rem; }
         .mobile-cert-type { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.75rem; }
         .mobile-cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; font-size: 0.8rem; margin-bottom: 0.75rem; }
         .mobile-cert-label { color: var(--text-muted); font-size: 0.7rem; text-transform: uppercase; font-weight: 600; }
 
-        .error-strip {
-            background-color: #fef2f2;
-            border-bottom: 1px solid #fecaca;
-            border-left: 4px solid var(--error-color);
-            padding: 1.25rem 1.75rem;
-        }
-
+        .error-strip { background-color: #fef2f2; border-bottom: 1px solid #fecaca; border-left: 4px solid var(--error-color); padding: 1.25rem 1.75rem; }
         .hidden { display: none !important; }
-
-        footer {
-            text-align: center;
-            padding: 1.15rem 1.5rem;
-            font-size: 0.8125rem;
-            color: var(--text-muted);
-            background-color: var(--bg-color);
-        }
+        footer { text-align: center; padding: 1.15rem 1.5rem; font-size: 0.8125rem; color: var(--text-muted); background-color: var(--bg-color); }
 
         @media (max-width: 900px) {
             .digest-grid { grid-template-columns: 1fr; }
             .digest-sidebar { border-right: none; border-bottom: 1px solid var(--border-soft); }
             .digest-main { padding: 1.35rem 1.25rem; }
         }
-
         @media (max-width: 768px) {
             .header-container { flex-direction: column; text-align: center; gap: 0.5rem; }
             .header-logo { height: 48px; }
             .header-logo-title { margin-left: 0; text-align: center; font-size: 1.1rem; }
             .search-box { flex-direction: column; }
-            button.btn-primary { width: 100%; }
+            select.filter-select, button.btn-primary { width: 100%; }
             .digest-index-bar, .digest-audit-strip { flex-direction: column; align-items: flex-start; padding: 0.75rem 1.25rem; }
             .btn-digest-outline { width: 100%; justify-content: center; }
             .digest-ledger th, .digest-ledger td { display: block; width: 100%; padding: 0.45rem 0; }
-            .digest-ledger tr { padding: 0.5rem 0; display: block; }
             .digest-table-wrap { display: none; }
             .mobile-cards-container { display: flex; }
         }
@@ -514,6 +220,20 @@
                     <input type="text" id="dniInput" placeholder="INGRESE N° DE DOCUMENTO (DNI)" autocomplete="off">
                     <button class="btn-primary btn-alt" onclick="consultarDNI()">Buscar por DNI</button>
                 </div>
+
+                <div class="divider"><span>O BÚSQUEDA POR NOMBRE / ACTIVIDAD / EVENTO / CURSO / AÑO</span></div>
+
+                <div class="search-box">
+                    <input type="text" id="busquedaInput" placeholder="NOMBRE, CURSO, EVENTO, ACTIVIDAD O CERTIFICACIÓN" autocomplete="off">
+                    <select id="anioSelect" class="filter-select" aria-label="Filtrar por año">
+                        <option value="">Todos los años</option>
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                    </select>
+                    <button class="btn-primary" onclick="consultarAvanzado()">Buscar</button>
+                </div>
             </div>
         </section>
 
@@ -530,6 +250,7 @@
 
         document.getElementById("codigoInput").addEventListener("keypress", e => { if (e.key === "Enter") consultarCodigo(); });
         document.getElementById("dniInput").addEventListener("keypress", e => { if (e.key === "Enter") consultarDNI(); });
+        document.getElementById("busquedaInput").addEventListener("keypress", e => { if (e.key === "Enter") consultarAvanzado(); });
 
         function obtenerFechaActual() {
             return new Date().toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -582,7 +303,19 @@
             const dni = document.getElementById("dniInput").value.trim();
             if (!dni) { alert("Ingrese un número de DNI."); return; }
             iniciarCarga();
-            hacerPeticionJSONP(`dni=${encodeURIComponent(dni)}`, "mostrarResultadosDNI");
+            hacerPeticionJSONP(`dni=${encodeURIComponent(dni)}`, "mostrarListadoCertificados");
+        }
+
+        function consultarAvanzado() {
+            const termino = document.getElementById("busquedaInput").value.trim();
+            const anio = document.getElementById("anioSelect").value;
+            if (!termino && !anio) {
+                alert("Ingrese un nombre, actividad, evento, curso o seleccione un año.");
+                return;
+            }
+            iniciarCarga();
+            const params = `buscar=${encodeURIComponent(termino)}&anio=${encodeURIComponent(anio)}`;
+            hacerPeticionJSONP(params, "mostrarListadoCertificados");
         }
 
         function iniciarCarga() {
@@ -630,7 +363,6 @@
             finalizarCarga();
             const div = document.getElementById("resultado");
             const searchBand = document.querySelector(".search-band");
-            
             if (res && res.encontrado) {
                 if (searchBand) searchBand.classList.add("hidden");
                 div.innerHTML = crearTarjetaHTML(res);
@@ -654,11 +386,11 @@
             return isNaN(parsed) ? 0 : parsed;
         }
 
-        function mostrarResultadosDNI(res) {
+        function mostrarListadoCertificados(res) {
             finalizarCarga();
             const div = document.getElementById("resultado");
             const searchBand = document.querySelector(".search-band");
-            
+
             if (!res) {
                 div.innerHTML = crearMensajeError("No se recibió respuesta del servidor. Intente nuevamente.");
                 return;
@@ -668,13 +400,35 @@
                 if (searchBand) searchBand.classList.add("hidden");
                 res.certificados.sort((a, b) => convertirFechaATimestamp(b.fecha) - convertirFechaATimestamp(a.fecha));
                 const fechaHoy = obtenerFechaActual();
+                const esModoDNI = res.modoListado === "dni";
+
+                const breadcrumb = esModoDNI
+                    ? "DIGESTO DE CERTIFICACIONES / CONSULTA POR DNI"
+                    : "DIGESTO DE CERTIFICACIONES / BÚSQUEDA AVANZADA";
+
+                const totalTexto = res.truncado
+                    ? `${res.certificados.length} de ${res.totalCoincidencias}`
+                    : `${res.certificados.length}`;
+
+                const sidebarMeta = esModoDNI
+                    ? `
+                        <div class="digest-meta-row">
+                            <span class="digest-meta-label">Nombre y Apellido</span>
+                            <span class="digest-meta-value">${escaparAtributo(res.persona)}</span>
+                        </div>
+                        <div class="digest-meta-row">
+                            <span class="digest-meta-label">N° Documento (DNI)</span>
+                            <span class="digest-meta-value">${escaparAtributo(res.dni)}</span>
+                        </div>
+                    `
+                    : `
+                        ${res.termino ? `<div class="digest-meta-row"><span class="digest-meta-label">Criterio</span><span class="digest-meta-value">${escaparAtributo(res.termino)}</span></div>` : ""}
+                        ${res.anio ? `<div class="digest-meta-row"><span class="digest-meta-label">Año</span><span class="digest-meta-value">${escaparAtributo(res.anio)}</span></div>` : ""}
+                    `;
 
                 let html = `
                     <div class="digest-index-bar">
-                        <div class="digest-breadcrumb">
-                            <i class="fa-solid fa-book-open"></i>
-                            DIGESTO DE CERTIFICACIONES / CONSULTA POR DNI
-                        </div>
+                        <div class="digest-breadcrumb"><i class="fa-solid fa-book-open"></i> ${breadcrumb}</div>
                         <button class="btn-digest-outline" onclick="nuevaBusqueda()">
                             <i class="fa-solid fa-magnifying-glass"></i> Nueva Búsqueda
                         </button>
@@ -683,22 +437,13 @@
                     <div class="digest-grid">
                         <aside class="digest-sidebar">
                             <div class="digest-seal">
-                                <div class="digest-seal-status"><i class="fa-solid fa-circle-check"></i> ${res.certificados.length} REGISTRO${res.certificados.length === 1 ? '' : 'S'}</div>
+                                <div class="digest-seal-status"><i class="fa-solid fa-circle-check"></i> ${totalTexto} REGISTRO${res.certificados.length === 1 ? '' : 'S'}</div>
                                 <div class="digest-seal-sub">VERIFICACIÓN OFICIAL</div>
                             </div>
-
                             <div>
-                                <div class="digest-group-title">Titular Consultado</div>
-                                <div class="digest-meta-row">
-                                    <span class="digest-meta-label">Nombre y Apellido</span>
-                                    <span class="digest-meta-value">${escaparAtributo(res.persona)}</span>
-                                </div>
-                                <div class="digest-meta-row">
-                                    <span class="digest-meta-label">N° Documento (DNI)</span>
-                                    <span class="digest-meta-value">${escaparAtributo(res.dni)}</span>
-                                </div>
+                                <div class="digest-group-title">${esModoDNI ? "Titular Consultado" : "Filtro Aplicado"}</div>
+                                ${sidebarMeta}
                             </div>
-
                             <div>
                                 <div class="digest-group-title">Fuente</div>
                                 <div class="digest-meta-row">
@@ -714,11 +459,12 @@
                                     <thead>
                                         <tr>
                                             <th style="width: 4%; text-align: center;">#</th>
-                                            <th style="width: 20%;">Registro N°</th>
-                                            <th style="width: 38%;">Denominación del Curso / Capacitación</th>
-                                            <th style="width: 15%;">Fecha Emisión</th>
+                                            <th style="width: 17%;">Registro N°</th>
+                                            <th style="width: ${esModoDNI ? '41%' : '23%'};">Denominación / Actividad / Evento</th>
+                                            ${!esModoDNI ? '<th style="width: 18%;">Titular / DNI</th>' : ''}
+                                            <th style="width: 14%;">Fecha</th>
                                             <th style="width: 11%;">Calificación</th>
-                                            <th style="width: 12%; text-align: center;">Documento</th>
+                                            <th style="width: 13%; text-align: center;">Documento</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -734,11 +480,16 @@
                         ? `<br><small style="color: var(--text-muted);">Int.: <span class="code-pill">${escaparAtributo(c.nuevoRegistro)}</span></small>`
                         : "";
 
+                    const celdaTitular = !esModoDNI
+                        ? `<td><strong>${escaparAtributo(c.nombre)}</strong><br><small style="color: var(--text-muted);">DNI ${escaparAtributo(c.documento)}</small></td>`
+                        : "";
+
                     html += `
                         <tr>
                             <td style="text-align: center; font-weight: 600; color: var(--text-muted);">${index + 1}</td>
                             <td><code style="font-weight: 700; color: var(--text-main);">${escaparAtributo(c.codigo)}</code>${nuevoRegHtml}</td>
                             <td><strong style="color: var(--text-main);">${escaparAtributo(c.curso)}</strong><br><small style="color: var(--text-muted);">${escaparAtributo(c.tipoCertificacion)}</small></td>
+                            ${celdaTitular}
                             <td>${escaparAtributo(c.fecha)}</td>
                             <td><b style="color: var(--success-color);">${escaparAtributo(c.nota)}</b></td>
                             <td style="text-align: center;">
@@ -754,6 +505,7 @@
                             <div class="mobile-cert-title">${escaparAtributo(c.curso)}</div>
                             <div class="mobile-cert-type">${escaparAtributo(c.tipoCertificacion)}</div>
                             <div class="mobile-cert-grid">
+                                ${!esModoDNI ? `<div><span class="mobile-cert-label">Titular</span><br><b>${escaparAtributo(c.nombre)}</b></div><div><span class="mobile-cert-label">DNI</span><br><b>${escaparAtributo(c.documento)}</b></div>` : ''}
                                 <div><span class="mobile-cert-label">Registro N°</span><br><code>${escaparAtributo(c.codigo)}</code>${nuevoRegHtml}</div>
                                 <div><span class="mobile-cert-label">Fecha</span><br><b>${escaparAtributo(c.fecha)}</b></div>
                                 <div><span class="mobile-cert-label">Nota</span><br><b style="color: var(--success-color);">${escaparAtributo(c.nota)}</b></div>
@@ -766,9 +518,10 @@
                 });
 
                 html += `</tbody></table></div>${htmlMobile}</div></div>`;
+                const avisoTruncado = res.truncado ? ` · Mostrando los primeros ${res.certificados.length} resultados` : "";
                 html += `
                     <div class="digest-audit-strip">
-                        <span>Consulta realizada el ${fechaHoy}</span>
+                        <span>Consulta realizada el ${fechaHoy}${avisoTruncado}</span>
                         <span>Ordenado por fecha de emisión (más reciente primero)</span>
                     </div>
                 `;
@@ -801,10 +554,7 @@
 
             return `
                 <div class="digest-index-bar">
-                    <div class="digest-breadcrumb">
-                        <i class="fa-solid fa-book-open"></i>
-                        DIGESTO DE CERTIFICACIONES / VALIDACIÓN DE CONSTANCIA
-                    </div>
+                    <div class="digest-breadcrumb"><i class="fa-solid fa-book-open"></i> DIGESTO DE CERTIFICACIONES / VALIDACIÓN DE CONSTANCIA</div>
                     <button class="btn-digest-outline" onclick="nuevaBusqueda()">
                         <i class="fa-solid fa-magnifying-glass"></i> Nueva Búsqueda
                     </button>
@@ -816,52 +566,29 @@
                             <div class="digest-seal-status"><i class="fa-solid fa-circle-check"></i> ${escaparAtributo(res.estado)}</div>
                             <div class="digest-seal-sub">VERIFICACIÓN OFICIAL</div>
                         </div>
-
                         <div>
                             <div class="digest-group-title">Datos de Emisión</div>
-                            <div class="digest-meta-row">
-                                <span class="digest-meta-label">Fecha Emisión</span>
-                                <span class="digest-meta-value">${escaparAtributo(res.fecha)}</span>
-                            </div>
-                            <div class="digest-meta-row">
-                                <span class="digest-meta-label">Calificación</span>
-                                <span class="digest-meta-value">${escaparAtributo(res.nota)}</span>
-                            </div>
+                            <div class="digest-meta-row"><span class="digest-meta-label">Fecha Emisión</span><span class="digest-meta-value">${escaparAtributo(res.fecha)}</span></div>
+                            <div class="digest-meta-row"><span class="digest-meta-label">Calificación</span><span class="digest-meta-value">${escaparAtributo(res.nota)}</span></div>
                         </div>
-
                         <div>
                             <div class="digest-group-title">Marco Legal</div>
-                            <div class="digest-meta-row">
-                                <span class="digest-meta-label">N° Resolución</span>
-                                <span class="digest-meta-value">${textoResolucion}</span>
-                            </div>
+                            <div class="digest-meta-row"><span class="digest-meta-label">N° Resolución</span><span class="digest-meta-value">${textoResolucion}</span></div>
                         </div>
-
                         <button class="btn-digest-pdf" onclick="descargarPDF('${escaparAtributo(res.codigo)}', this)">
                             <i class="fa-solid fa-file-pdf"></i> Descargar PDF
                         </button>
                     </aside>
 
                     <div class="digest-main">
-                        <div class="digest-doc-badge">
-                            <i class="fa-solid fa-award"></i> ${escaparAtributo(res.tipoCertificacion)}
-                        </div>
+                        <div class="digest-doc-badge"><i class="fa-solid fa-award"></i> ${escaparAtributo(res.tipoCertificacion)}</div>
                         <div class="digest-recipient">${escaparAtributo(res.nombre)}</div>
                         <div class="digest-course">${escaparAtributo(res.curso)}</div>
 
                         <table class="digest-ledger">
-                            <tr>
-                                <th>N° Documento</th>
-                                <td>${escaparAtributo(res.documento)}</td>
-                            </tr>
-                            <tr>
-                                <th>Registro N° (Original)</th>
-                                <td>${escaparAtributo(res.codigo)}</td>
-                            </tr>
-                            <tr>
-                                <th>Código Interno / Nuevo Registro</th>
-                                <td>${nuevoRegistroCelda}</td>
-                            </tr>
+                            <tr><th>N° Documento</th><td>${escaparAtributo(res.documento)}</td></tr>
+                            <tr><th>Registro N° (Original)</th><td>${escaparAtributo(res.codigo)}</td></tr>
+                            <tr><th>Código Interno / Nuevo Registro</th><td>${nuevoRegistroCelda}</td></tr>
                         </table>
 
                         <p class="digest-legal-note">
@@ -885,15 +612,14 @@
             div.innerHTML = "";
             document.getElementById("dniInput").value = "";
             document.getElementById("codigoInput").value = "";
+            document.getElementById("busquedaInput").value = "";
+            document.getElementById("anioSelect").value = "";
         }
 
         function crearMensajeError(msj) {
             return `
                 <div class="digest-index-bar">
-                    <div class="digest-breadcrumb">
-                        <i class="fa-solid fa-book-open"></i>
-                        DIGESTO DE CERTIFICACIONES / CONSULTA
-                    </div>
+                    <div class="digest-breadcrumb"><i class="fa-solid fa-book-open"></i> DIGESTO DE CERTIFICACIONES / CONSULTA</div>
                     <button class="btn-digest-outline" onclick="nuevaBusqueda()">
                         <i class="fa-solid fa-magnifying-glass"></i> Nueva Búsqueda
                     </button>
