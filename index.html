@@ -128,7 +128,8 @@
             gap: 0.4rem;
             white-space: nowrap;
         }
-        .btn-digest-outline:hover { background-color: #e2e8f0; }
+        .btn-digest-outline:hover:not(:disabled) { background-color: #e2e8f0; }
+        .btn-digest-outline:disabled { opacity: 0.45; cursor: not-allowed; }
 
         .digest-grid { display: grid; grid-template-columns: 300px 1fr; width: 100%; min-height: 420px; }
         .digest-sidebar { background-color: var(--sidebar-bg); border-right: 1px solid var(--border-soft); padding: 1.5rem 1.75rem; display: flex; flex-direction: column; gap: 1.35rem; }
@@ -165,6 +166,35 @@
         .btn-table-pdf { background-color: var(--header-bg); color: #ffffff; border: none; padding: 0.45rem 0.8rem; border-radius: 0.25rem; font-size: 0.8rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
         .btn-table-pdf:hover { background-color: var(--primary-hover); }
 
+        .digest-pagination {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            padding: 0.85rem 1.75rem;
+            background-color: var(--surface-color);
+            border-top: 1px solid var(--border-soft);
+        }
+        .pagination-pages { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+        .page-num-btn {
+            min-width: 34px;
+            height: 34px;
+            padding: 0 0.55rem;
+            border: 1px solid var(--border-strong);
+            background-color: var(--surface-color);
+            color: var(--text-main);
+            border-radius: 0.25rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .page-num-btn.active {
+            background-color: var(--header-bg);
+            color: #ffffff;
+            border-color: var(--header-bg);
+        }
+
         .digest-audit-strip { padding: 0.75rem 1.75rem; background-color: var(--sidebar-bg); border-top: 1px solid var(--border-soft); font-size: 0.82rem; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
 
         .mobile-cards-container { display: none; flex-direction: column; }
@@ -189,7 +219,7 @@
             .header-logo-title { margin-left: 0; text-align: center; font-size: 1.1rem; }
             .search-box { flex-direction: column; }
             select.filter-select, button.btn-primary { width: 100%; }
-            .digest-index-bar, .digest-audit-strip { flex-direction: column; align-items: flex-start; padding: 0.75rem 1.25rem; }
+            .digest-index-bar, .digest-audit-strip, .digest-pagination { flex-direction: column; align-items: flex-start; padding: 0.75rem 1.25rem; }
             .btn-digest-outline { width: 100%; justify-content: center; }
             .digest-ledger th, .digest-ledger td { display: block; width: 100%; padding: 0.45rem 0; }
             .digest-table-wrap { display: none; }
@@ -231,10 +261,6 @@
                         <option value="2025">2025</option>
                         <option value="2024">2024</option>
                         <option value="2023">2023</option>
-                        <option value="2022">2022</option>
-                        <option value="2021">2021</option>
-                        <option value="2020">2020</option>
-                        <option value="2019">2019</option>
                     </select>
                     <button class="btn-primary" onclick="consultarAvanzado()">Buscar</button>
                 </div>
@@ -251,6 +277,8 @@
 
     <script>
         const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbytvPPxzIHUhqPtpXTVDdCiWR8H7eZ2MUIJeI31NNsiIrysWpjxpp8sSrtR9TCvulwx/exec";
+        const TAMANO_PAGINA = 15;
+        let ultimaConsulta = null;
 
         document.getElementById("codigoInput").addEventListener("keypress", e => { if (e.key === "Enter") consultarCodigo(); });
         document.getElementById("dniInput").addEventListener("keypress", e => { if (e.key === "Enter") consultarDNI(); });
@@ -299,27 +327,40 @@
         function consultarCodigo() {
             const codigo = document.getElementById("codigoInput").value.trim();
             if (!codigo) { alert("Ingrese un código de registro."); return; }
+            ultimaConsulta = null;
             iniciarCarga();
             hacerPeticionJSONP(`codigo=${encodeURIComponent(codigo)}`, "mostrarResultadoCodigo");
         }
 
-        function consultarDNI() {
+        function consultarDNI(pagina = 1) {
             const dni = document.getElementById("dniInput").value.trim();
             if (!dni) { alert("Ingrese un número de DNI."); return; }
+            ultimaConsulta = { tipo: "dni", dni };
             iniciarCarga();
-            hacerPeticionJSONP(`dni=${encodeURIComponent(dni)}`, "mostrarListadoCertificados");
+            hacerPeticionJSONP(`dni=${encodeURIComponent(dni)}&page=${pagina}&pageSize=${TAMANO_PAGINA}`, "mostrarListadoCertificados");
         }
 
-        function consultarAvanzado() {
+        function consultarAvanzado(pagina = 1) {
             const termino = document.getElementById("busquedaInput").value.trim();
             const anio = document.getElementById("anioSelect").value;
             if (!termino && !anio) {
                 alert("Ingrese un nombre, actividad, evento, curso o seleccione un año.");
                 return;
             }
+            ultimaConsulta = { tipo: "avanzado", termino, anio };
             iniciarCarga();
-            const params = `buscar=${encodeURIComponent(termino)}&anio=${encodeURIComponent(anio)}`;
+            const params = `buscar=${encodeURIComponent(termino)}&anio=${encodeURIComponent(anio)}&page=${pagina}&pageSize=${TAMANO_PAGINA}`;
             hacerPeticionJSONP(params, "mostrarListadoCertificados");
+        }
+
+        function irAPagina(pagina) {
+            if (!ultimaConsulta) return;
+            if (ultimaConsulta.tipo === "dni") {
+                consultarDNI(pagina);
+            } else if (ultimaConsulta.tipo === "avanzado") {
+                consultarAvanzado(pagina);
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
         function iniciarCarga() {
@@ -375,19 +416,48 @@
             }
         }
 
-        function convertirFechaATimestamp(fechaStr) {
-            if (!fechaStr) return 0;
-            const str = String(fechaStr).toLowerCase().trim();
-            const matchNum = str.match(/^(\d{1,4})[\/\-](\d{1,2})[\/\-](\d{1,4})$/);
-            if (matchNum) {
-                let p1 = parseInt(matchNum[1], 10);
-                let p2 = parseInt(matchNum[2], 10);
-                let p3 = parseInt(matchNum[3], 10);
-                if (p1 > 1000) return new Date(p1, p2 - 1, p3).getTime();
-                if (p3 > 1000) return new Date(p3, p2 - 1, p1).getTime();
+        function construirPaginacionHTML(paginaActual, totalPaginas, totalCoincidencias, offset) {
+            if (totalPaginas <= 1) return "";
+
+            const inicio = totalCoincidencias === 0 ? 0 : offset + 1;
+            const fin = Math.min(offset + TAMANO_PAGINA, totalCoincidencias);
+
+            let botones = "";
+            const ventana = 2;
+            const desde = Math.max(1, paginaActual - ventana);
+            const hasta = Math.min(totalPaginas, paginaActual + ventana);
+
+            if (desde > 1) {
+                botones += `<button class="page-num-btn" onclick="irAPagina(1)">1</button>`;
+                if (desde > 2) botones += `<span style="padding:0 0.25rem; color:var(--text-muted);">…</span>`;
             }
-            const parsed = Date.parse(str);
-            return isNaN(parsed) ? 0 : parsed;
+
+            for (let p = desde; p <= hasta; p++) {
+                const act = p === paginaActual ? "active" : "";
+                botones += `<button class="page-num-btn ${act}" onclick="irAPagina(${p})">${p}</button>`;
+            }
+
+            if (hasta < totalPaginas) {
+                if (hasta < totalPaginas - 1) botones += `<span style="padding:0 0.25rem; color:var(--text-muted);">…</span>`;
+                botones += `<button class="page-num-btn" onclick="irAPagina(${totalPaginas})">${totalPaginas}</button>`;
+            }
+
+            return `
+                <div class="digest-pagination">
+                    <span style="font-size:0.82rem; color:var(--text-muted);">
+                        Mostrando <strong style="color:var(--text-main);">${inicio}–${fin}</strong> de <strong style="color:var(--text-main);">${totalCoincidencias}</strong> registros · Página <strong>${paginaActual}</strong> de <strong>${totalPaginas}</strong>
+                    </span>
+                    <div class="pagination-pages">
+                        <button class="btn-digest-outline" onclick="irAPagina(${paginaActual - 1})" ${paginaActual <= 1 ? "disabled" : ""}>
+                            <i class="fa-solid fa-chevron-left"></i> Anterior
+                        </button>
+                        ${botones}
+                        <button class="btn-digest-outline" onclick="irAPagina(${paginaActual + 1})" ${paginaActual >= totalPaginas ? "disabled" : ""}>
+                            Siguiente <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
         }
 
         function mostrarListadoCertificados(res) {
@@ -402,17 +472,17 @@
 
             if (res.encontrado && Array.isArray(res.certificados)) {
                 if (searchBand) searchBand.classList.add("hidden");
-                res.certificados.sort((a, b) => convertirFechaATimestamp(b.fecha) - convertirFechaATimestamp(a.fecha));
                 const fechaHoy = obtenerFechaActual();
                 const esModoDNI = res.modoListado === "dni";
+
+                const totalCoincidencias = res.totalCoincidencias || res.certificados.length;
+                const paginaActual = res.paginaActual || 1;
+                const totalPaginas = res.totalPaginas || Math.max(Math.ceil(totalCoincidencias / TAMANO_PAGINA), 1);
+                const offset = typeof res.offset === "number" ? res.offset : (paginaActual - 1) * TAMANO_PAGINA;
 
                 const breadcrumb = esModoDNI
                     ? "DIGESTO DE CERTIFICACIONES / CONSULTA POR DNI"
                     : "DIGESTO DE CERTIFICACIONES / BÚSQUEDA AVANZADA";
-
-                const totalTexto = res.truncado
-                    ? `${res.certificados.length} de ${res.totalCoincidencias}`
-                    : `${res.certificados.length}`;
 
                 const sidebarMeta = esModoDNI
                     ? `
@@ -441,7 +511,7 @@
                     <div class="digest-grid">
                         <aside class="digest-sidebar">
                             <div class="digest-seal">
-                                <div class="digest-seal-status"><i class="fa-solid fa-circle-check"></i> ${totalTexto} REGISTRO${res.certificados.length === 1 ? '' : 'S'}</div>
+                                <div class="digest-seal-status"><i class="fa-solid fa-circle-check"></i> ${totalCoincidencias} REGISTRO${totalCoincidencias === 1 ? '' : 'S'}</div>
                                 <div class="digest-seal-sub">VERIFICACIÓN OFICIAL</div>
                             </div>
                             <div>
@@ -462,9 +532,9 @@
                                 <table class="digest-table">
                                     <thead>
                                         <tr>
-                                            <th style="width: 4%; text-align: center;">#</th>
+                                            <th style="width: 5%; text-align: center;">#</th>
                                             <th style="width: 17%;">Registro N°</th>
-                                            <th style="width: ${esModoDNI ? '41%' : '23%'};">Denominación / Actividad / Evento</th>
+                                            <th style="width: ${esModoDNI ? '40%' : '23%'};">Denominación / Actividad / Evento</th>
                                             ${!esModoDNI ? '<th style="width: 18%;">Titular / DNI</th>' : ''}
                                             <th style="width: 14%;">Fecha</th>
                                             <th style="width: 11%;">Calificación</th>
@@ -477,6 +547,7 @@
                 let htmlMobile = `<div class="mobile-cards-container">`;
 
                 res.certificados.forEach((c, index) => {
+                    const numGlobal = offset + index + 1;
                     const urlCert = obtenerUrlSegura(c.urlCertificado);
                     const tieneUrl = Boolean(urlCert);
                     const urlAttr = escaparAtributo(urlCert);
@@ -490,7 +561,7 @@
 
                     html += `
                         <tr>
-                            <td style="text-align: center; font-weight: 600; color: var(--text-muted);">${index + 1}</td>
+                            <td style="text-align: center; font-weight: 600; color: var(--text-muted);">${numGlobal}</td>
                             <td><code style="font-weight: 700; color: var(--text-main);">${escaparAtributo(c.codigo)}</code>${nuevoRegHtml}</td>
                             <td><strong style="color: var(--text-main);">${escaparAtributo(c.curso)}</strong><br><small style="color: var(--text-muted);">${escaparAtributo(c.tipoCertificacion)}</small></td>
                             ${celdaTitular}
@@ -506,7 +577,7 @@
 
                     htmlMobile += `
                         <div class="mobile-cert-card">
-                            <div class="mobile-cert-title">${escaparAtributo(c.curso)}</div>
+                            <div class="mobile-cert-title">${numGlobal}. ${escaparAtributo(c.curso)}</div>
                             <div class="mobile-cert-type">${escaparAtributo(c.tipoCertificacion)}</div>
                             <div class="mobile-cert-grid">
                                 ${!esModoDNI ? `<div><span class="mobile-cert-label">Titular</span><br><b>${escaparAtributo(c.nombre)}</b></div><div><span class="mobile-cert-label">DNI</span><br><b>${escaparAtributo(c.documento)}</b></div>` : ''}
@@ -522,11 +593,11 @@
                 });
 
                 html += `</tbody></table></div>${htmlMobile}</div></div>`;
-                const avisoTruncado = res.truncado ? ` · Mostrando los primeros ${res.certificados.length} resultados` : "";
+                html += construirPaginacionHTML(paginaActual, totalPaginas, totalCoincidencias, offset);
                 html += `
                     <div class="digest-audit-strip">
-                        <span>Consulta realizada el ${fechaHoy}${avisoTruncado}</span>
-                        <span>Ordenado por fecha de emisión (más reciente primero)</span>
+                        <span>Consulta realizada el ${fechaHoy}</span>
+                        <span>Paginación de ${TAMANO_PAGINA} registros por página</span>
                     </div>
                 `;
 
@@ -609,6 +680,7 @@
         }
 
         function nuevaBusqueda() {
+            ultimaConsulta = null;
             const searchBand = document.querySelector(".search-band");
             const div = document.getElementById("resultado");
             if (searchBand) searchBand.classList.remove("hidden");
