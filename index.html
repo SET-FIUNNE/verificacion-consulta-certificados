@@ -516,7 +516,7 @@
                         <aside class="digest-sidebar">
                             <div class="digest-seal">
                                 <div class="digest-seal-status"><i class="fa-solid fa-circle-check"></i> ${totalCoincidencias} REGISTRO${totalCoincidencias === 1 ? '' : 'S'}</div>
-                                <div class="digest-seal-sub">VERIFICACIÓN OFICIAL</div>
+                                <div class="digest-seal-sub"></div>
                             </div>
                             <div>
                                 <div class="digest-group-title">${esModoDNI ? "Titular Consultado" : "Filtro Aplicado"}</div>
@@ -643,7 +643,7 @@
                     <aside class="digest-sidebar">
                         <div class="digest-seal">
                             <div class="digest-seal-status"><i class="fa-solid fa-circle-check"></i> ${escaparAtributo(res.estado)}</div>
-                            <div class="digest-seal-sub">VERIFICACIÓN OFICIAL</div>
+                            <div class="digest-seal-sub">VERIFICACIÓN</div>
                         </div>
                         <div>
                             <div class="digest-group-title">Datos de Emisión</div>
@@ -671,14 +671,14 @@
                         </table>
 
                         <p class="digest-legal-note">
-                            Constancia emitida por la Secretaría de Extensión y Transferencia de la Facultad de Ingeniería (UNNE) con validez y registro oficial.
+                            Constancia emitida por la Secretaría de Extensión y Transferencia de la Facultad de Ingeniería (UNNE).
                         </p>
                     </div>
                 </div>
 
                 <div class="digest-audit-strip">
                     <span>Consulta realizada el ${fechaHoy}</span>
-                    <span>Registro verificado en base institucional</span>
+                    <span>Registro verificado</span>
                 </div>
             `;
         }
